@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Crear pedido — MINI YOU</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --gold: #ffd54f;
+        --violet: #8b80f9;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(120deg, #fff 0%, #faf7ff 100%);
+        overflow-x: hidden;
+      }
+      .btn-main {
+        background: linear-gradient(135deg, var(--gold), var(--violet));
+        color: white;
+        transition: all 0.3s;
+      }
+      .btn-main:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      }
+    </style>
+  </head>
+  <body class="text-gray-800">
+    <header class="flex items-center justify-between px-8 py-5">
+      <div class="flex items-center gap-3">
+        <img src="slogan.jpg" class="h-12" />
+        <h1 class="text-2xl font-extrabold">
+          <span class="text-yellow-400">MINI</span>
+          <span class="text-violet-500">YOU</span>
+        </h1>
+      </div>
+      <nav class="flex gap-4 text-sm font-semibold">
+        <a href="index.html" class="hover:text-violet-500">Inicio</a>
+        <a href="pedido.html" class="hover:text-violet-500">Crear pedido</a>
+        <a href="galeria.html" class="hover:text-violet-500">Galería</a>
+      </nav>
+    </header>
+
+    <main class="max-w-4xl mx-auto p-8">
+      <div class="bg-white shadow-xl rounded-2xl p-8 border border-gray-100">
+        <h2 class="text-3xl font-bold text-center mb-6 text-violet-600">
+          Crear tu pedido
+        </h2>
+        <form id="orderForm" class="space-y-6">
+          <div>
+            <label class="block font-semibold mb-2">Tamaño</label>
+            <div class="flex gap-4">
+              <label
+                ><input type="radio" name="size" value="15" checked /> 15 cm —
+                $60.000</label
+              >
+              <label
+                ><input type="radio" name="size" value="30" /> 30 cm —
+                $90.000</label
+              >
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-semibold mb-2">¿Pintado a mano?</label>
+            <select id="paint" class="border rounded px-3 py-2 w-full">
+              <option value="no">No</option>
+              <option value="si">Sí (+ $7.000)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-semibold mb-2">Provincia (envío)</label>
+            <select id="province" class="border rounded px-3 py-2 w-full">
+              <option value="">Elegí una provincia</option>
+              <option value="CABA">CABA</option>
+              <option value="BUENOS_AIRES">Buenos Aires</option>
+              <option value="CORDOBA">Córdoba</option>
+              <option value="SANTA_FE">Santa Fe</option>
+              <option value="MENDOZA">Mendoza</option>
+              <option value="OTRA">Otra</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-semibold mb-2">Subí tu foto</label>
+            <input id="photo" type="file" accept="image/*" class="block" />
+            <div id="preview" class="hidden mt-3">
+              <img
+                id="previewImg"
+                src="#"
+                class="w-32 h-32 object-cover rounded border"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-semibold mb-2">Tu nombre</label>
+            <input
+              id="name"
+              type="text"
+              placeholder="Tu nombre"
+              class="border rounded px-3 py-2 w-full"
+            />
+          </div>
+
+          <p id="summary" class="text-gray-700 text-sm bg-gray-50 p-4 rounded">
+            Elegí tamaño y provincia para calcular total.
+          </p>
+
+          <button
+            id="sendWhats"
+            type="button"
+            class="btn-main px-5 py-3 rounded-full font-semibold w-full"
+          >
+            Enviar pedido por WhatsApp
+          </button>
+        </form>
+      </div>
+    </main>
+
+    <footer class="text-center py-10 border-t text-sm text-gray-500">
+      © MINI YOU — Tu Selfie en 3D
+    </footer>
+
+    <script>
+      const WHATSAPP = "5492645137461";
+      const PRICES = { 15: 60000, 30: 90000 },
+        PAINT = 7000,
+        SHIPPING = {
+          CABA: 2500,
+          BUENOS_AIRES: 3500,
+          CORDOBA: 5500,
+          SANTA_FE: 5000,
+          MENDOZA: 6000,
+          OTRA: 8000,
+        };
+      const summary = document.getElementById("summary"),
+        province = document.getElementById("province"),
+        paint = document.getElementById("paint");
+      const sizeEls = document.getElementsByName("size"),
+        photo = document.getElementById("photo"),
+        preview = document.getElementById("preview"),
+        previewImg = document.getElementById("previewImg");
+      let imgURL = null;
+      photo.onchange = (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        imgURL = URL.createObjectURL(f);
+        previewImg.src = imgURL;
+        preview.classList.remove("hidden");
+      };
+      function calc() {
+        const s = [...sizeEls].find((x) => x.checked).value,
+          base = PRICES[s],
+          p = paint.value === "si" ? PAINT : 0,
+          prov = province.value,
+          ship = SHIPPING[prov] || 0,
+          total = base + p + ship;
+        summary.innerHTML = `Tamaño: <b>${s} cm</b> (${base})<br>Pintado: <b>${
+          paint.value
+        }</b> (${p})<br>Envío: ${ship} (${
+          prov || "–"
+        })<br>Total: <b>${total}</b>`;
+        return { total, s, prov };
+      }
+      document
+        .querySelectorAll('input[name="size"],#paint,#province')
+        .forEach((el) => el.addEventListener("change", calc));
+      document.getElementById("sendWhats").onclick = () => {
+        const n = document.getElementById("name").value || "Sin nombre",
+          r = calc();
+        if (!r.prov) {
+          alert("Seleccioná provincia");
+          return;
+        }
+        const text = encodeURIComponent(
+          `Pedido MINI YOU%0ACliente: ${n}%0ATamaño: ${r.s} cm%0AProvincia: ${r.prov}%0ATotal: ${r.total} ARS`
+        );
+        window.open(`https://wa.me/${WHATSAPP}?text=${text}`);
+      };
+    </script>
+  </body>
+</html>

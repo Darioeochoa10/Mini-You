@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Galería — MINI YOU</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{ --gold: #FFD54F; --violet: #8B80F9; }
+    body{ font-family:'Inter',sans-serif; background:linear-gradient(120deg,#fff,#faf7ff);}
+  </style>
+</head>
+<body class="text-gray-800">
+  <header class="flex items-center justify-between px-8 py-5">
+    <div class="flex items-center gap-3">
+      <img src="slogan.jpg" class="h-12">
+      <h1 class="text-2xl font-extrabold"><span class="text-yellow-400">MINI</span> <span class="text-violet-500">YOU</span></h1>
+    </div>
+    <nav class="flex gap-4 text-sm font-semibold">
+      <a href="index.html" class="hover:text-violet-500">Inicio</a>
+      <a href="pedido.html" class="hover:text-violet-500">Crear pedido</a>
+      <a href="galeria.html" class="hover:text-violet-500">Galería</a>
+    </nav>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-8">
+    <h2 class="text-4xl font-bold text-center mb-10 text-violet-600">Galería de Creaciones</h2>
+    <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-8">
+      <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:scale-[1.02] transition">
+        <img src="placeholder1.jpg" class="w-full h-64 object-cover">
+        <div class="p-4">
+          <p class="font-bold">Miniatura 15 cm</p>
+          <p class="text-sm text-gray-500">Pintada a mano</p>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:scale-[1.02] transition">
+        <img src="placeholder2.jpg" class="w-full h-64 object-cover">
+        <div class="p-4">
+          <p class="font-bold">Miniatura 30 cm</p>
+          <p class="text-sm text-gray-500">Sin pintar</p>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:scale-[1.02] transition">
+        <img src="placeholder3.jpg" class="w-full h-64 object-cover">
+        <div class="p-4">
+          <p class="font-bold">Miniatura 15 cm</p>
+          <p class="text-sm text-gray-500">Con base personalizada</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="text-center py-10 border-t
